@@ -1,14 +1,14 @@
 package com.project.novintix.governmentrecord.repository;
 
+import com.project.novintix.citizen.entity.Citizen;
+import com.project.novintix.governmentrecord.entity.GovernmentRecord;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
-/**
- * TODO: Repository for GovernmentRecord
- */
-@Repository
-public interface GovernmentRecordRepository extends JpaRepository<GovernmentRecord, Long> {
+import java.util.Optional;
 
-    // TODO: add custom query methods
+public interface GovernmentRecordRepository
+        extends JpaRepository<GovernmentRecord, Long> {
+
+    Optional<GovernmentRecord> findByCitizen(Citizen citizen);
 
 }

@@ -25,29 +25,24 @@ public class AuthServiceImpl implements AuthService {
 
     private final AuthenticationManager authenticationManager;
 
-    @Override
-    public LoginResponse register(RegisterRequest request) {
 
-        if (userRepository.existsByEmail(request.getEmail())) {
+    @Override
+    public String register(RegisterRequest request) {
+
+        if(userRepository.existsByEmail(request.getEmail())){
             throw new RuntimeException("Email already exists");
         }
 
         User user = User.builder()
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(request.getRole() == null ? Role.ROLE_CITIZEN : request.getRole())
+                .role(request.getRole())
                 .enabled(true)
                 .build();
 
         userRepository.save(user);
 
-        String token = jwtService.generateToken(user);
-
-        return LoginResponse.builder()
-                .token(token)
-                .email(user.getEmail())
-                .role(user.getRole())
-                .build();
+        return "User Registered Successfully";
     }
 
     @Override

@@ -1,19 +1,26 @@
 package com.project.novintix.citizen.dto;
 
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+import lombok.*;
 
-/**
- * TODO: Citizen profile response
- */
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class CitizenResponse {
 
-    // TODO: add fields
+    private Long id;
+
+    private String fullName;
+
+    private String nationalId;
+
+    private String mobileNumber;
+
+    private String dateOfBirth;
+
+    private String currentAddress;
+
+    private boolean profileCompleted;
 
 }

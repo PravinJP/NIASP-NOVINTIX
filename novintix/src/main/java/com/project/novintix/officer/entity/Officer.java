@@ -1,26 +1,30 @@
 package com.project.novintix.officer.entity;
 
+import com.project.novintix.auth.entity.User;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+import lombok.*;
 
-/**
- * TODO: Officer profile linked to a User
- */
 @Entity
-@Table(name = "officer")
+@Table(name = "officers")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Officer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // TODO: add fields
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    private String employeeId;
+
+    private String fullName;
+
+    private String designation;
 
 }

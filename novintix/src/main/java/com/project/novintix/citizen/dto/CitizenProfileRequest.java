@@ -1,19 +1,28 @@
 package com.project.novintix.citizen.dto;
 
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
 
-/**
- * TODO: Profile update payload
- */
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class CitizenProfileRequest {
 
-    // TODO: add fields
+    @NotBlank
+    private String fullName;
+
+    @NotBlank
+    private String nationalId;
+
+    @NotBlank
+    private String mobileNumber;
+
+    @NotBlank
+    private String dateOfBirth;
+
+    @NotBlank
+    private String currentAddress;
 
 }

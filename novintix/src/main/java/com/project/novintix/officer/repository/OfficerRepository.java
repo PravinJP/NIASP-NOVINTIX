@@ -1,14 +1,13 @@
 package com.project.novintix.officer.repository;
 
+import com.project.novintix.auth.entity.User;
+import com.project.novintix.officer.entity.Officer;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
-/**
- * TODO: Repository for Officer
- */
-@Repository
+import java.util.Optional;
+
 public interface OfficerRepository extends JpaRepository<Officer, Long> {
 
-    // TODO: add custom query methods
+    Optional<Officer> findByUser(User user);
 
 }

@@ -1,8 +1,9 @@
 package com.project.novintix.governmentrecord.service;
 
-/**
- * TODO: Government record service contract
- */
+import com.project.novintix.governmentrecord.entity.GovernmentRecord;
+
 public interface GovernmentRecordService {
+
+    GovernmentRecord getGovernmentRecord(Long citizenId);
 
 }

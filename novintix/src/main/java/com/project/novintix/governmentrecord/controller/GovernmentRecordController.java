@@ -1,17 +1,27 @@
 package com.project.novintix.governmentrecord.controller;
 
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
+import com.project.novintix.governmentrecord.entity.GovernmentRecord;
+import com.project.novintix.governmentrecord.service.GovernmentRecordService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-/**
- * TODO: Connected government record endpoints
- */
 @RestController
-@RequestMapping("/api/government-records")
+@RequestMapping("/api/government-record")
 @RequiredArgsConstructor
 public class GovernmentRecordController {
 
-    // TODO: inject service and define endpoints
+    private final GovernmentRecordService governmentRecordService;
+
+    @GetMapping("/{citizenId}")
+    public ResponseEntity<GovernmentRecord> getGovernmentRecord(
+            @PathVariable Long citizenId
+    ) {
+
+        return ResponseEntity.ok(
+                governmentRecordService.getGovernmentRecord(citizenId)
+        );
+
+    }
 
 }

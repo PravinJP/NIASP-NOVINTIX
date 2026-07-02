@@ -18,11 +18,13 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    public ResponseEntity<LoginResponse> register(
-            @Valid @RequestBody RegisterRequest request
-    ) {
+    public ResponseEntity<String> register(
+            @RequestBody RegisterRequest request
+    ){
 
-        return ResponseEntity.ok(authService.register(request));
+        return ResponseEntity.ok(
+                authService.register(request)
+        );
 
     }
 

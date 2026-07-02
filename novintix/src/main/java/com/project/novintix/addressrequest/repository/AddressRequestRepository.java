@@ -1,14 +1,22 @@
 package com.project.novintix.addressrequest.repository;
 
+import com.project.novintix.addressrequest.entity.AddressRequest;
+import com.project.novintix.citizen.entity.Citizen;
+import com.project.novintix.enums.RequestStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
-/**
- * TODO: Repository for AddressRequest
- */
-@Repository
+import java.util.List;
+import java.util.Optional;
+
 public interface AddressRequestRepository extends JpaRepository<AddressRequest, Long> {
 
-    // TODO: add custom query methods
+    List<AddressRequest> findByCitizen(Citizen citizen);
+
+    List<AddressRequest> findByStatus(RequestStatus status);
+
+    Optional<AddressRequest> findByCitizenAndStatus(
+            Citizen citizen,
+            RequestStatus status
+    );
 
 }

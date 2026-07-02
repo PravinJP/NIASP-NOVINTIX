@@ -1,14 +1,15 @@
 package com.project.novintix.citizen.repository;
 
+import com.project.novintix.auth.entity.User;
+import com.project.novintix.citizen.entity.Citizen;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
-/**
- * TODO: Repository for Citizen
- */
-@Repository
+import java.util.Optional;
+
 public interface CitizenRepository extends JpaRepository<Citizen, Long> {
 
-    // TODO: add custom query methods
+    Optional<Citizen> findByUser(User user);
+
+    boolean existsByNationalId(String nationalId);
 
 }

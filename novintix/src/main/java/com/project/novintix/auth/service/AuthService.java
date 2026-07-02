@@ -6,7 +6,7 @@ import com.project.novintix.auth.dto.RegisterRequest;
 
 public interface AuthService {
 
-    LoginResponse register(RegisterRequest request);
+    String register(RegisterRequest request);
 
     LoginResponse login(LoginRequest request);
 

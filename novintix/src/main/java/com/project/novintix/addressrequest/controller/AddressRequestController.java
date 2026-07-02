@@ -1,17 +1,46 @@
 package com.project.novintix.addressrequest.controller;
 
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
+import com.project.novintix.addressrequest.dto.AddressRequestDto;
+import com.project.novintix.addressrequest.dto.AddressRequestResponse;
+import com.project.novintix.addressrequest.service.AddressRequestService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
 
-/**
- * TODO: Address change request endpoints
- */
+import java.util.List;
+
 @RestController
-@RequestMapping("/api/requests")
+@RequestMapping("/api/citizen/address")
 @RequiredArgsConstructor
 public class AddressRequestController {
 
+    private final AddressRequestService addressRequestService;
 
+    @PostMapping("/request")
+    public ResponseEntity<AddressRequestResponse> submitRequest(
+            Authentication authentication,
+            @RequestBody AddressRequestDto request
+    ) {
+
+        return ResponseEntity.ok(
+                addressRequestService.submitRequest(
+                        authentication.getName(),
+                        request
+                )
+        );
+    }
+
+    @GetMapping("/requests")
+    public ResponseEntity<List<AddressRequestResponse>> getRequests(
+            Authentication authentication
+    ) {
+
+        return ResponseEntity.ok(
+                addressRequestService.getMyRequests(
+                        authentication.getName()
+                )
+        );
+    }
 
 }

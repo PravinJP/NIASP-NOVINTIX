@@ -8,8 +8,7 @@ import lombok.Data;
 @Data
 public class RegisterRequest {
 
-    @NotBlank
-    private String fullName;
+
 
     @Email
     private String email;
