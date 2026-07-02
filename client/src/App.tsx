@@ -1,122 +1,108 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
+
+import CitizenDashboard from "./pages/citizen/Dashboard";
+import CreateProfile from "./pages/citizen/CreateProfile";
+import UploadDocuments from "./pages/citizen/UploadDocuments";
+import AddressRequest from "./pages/citizen/AddressRequest";
+import RequestHistory from "./pages/citizen/RequestHistory";
+import GovernmentRecords from "./pages/citizen/GovernmentRecords";
+
+import OfficerDashboard from "./pages/officer/Dashboard";
+import PendingRequests from   "./pages/officer/PendingRequests";
+
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <Routes>
 
-      <div className="ticks"></div>
+      <Route path="/" element={<Navigate to="/login" />} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <Route path="/login" element={<Login />} />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <Route path="/register" element={<Register />} />
+
+      {/* Citizen */}
+
+      <Route
+        path="/citizen/dashboard"
+        element={
+          <ProtectedRoute role="ROLE_CITIZEN">
+            <CitizenDashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/citizen/profile"
+        element={
+          <ProtectedRoute role="ROLE_CITIZEN">
+            <CreateProfile />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/citizen/documents"
+        element={
+          <ProtectedRoute role="ROLE_CITIZEN">
+            <UploadDocuments />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/citizen/address-request"
+        element={
+          <ProtectedRoute role="ROLE_CITIZEN">
+            <AddressRequest />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/citizen/history"
+        element={
+          <ProtectedRoute role="ROLE_CITIZEN">
+            <RequestHistory />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/citizen/government-records"
+        element={
+          <ProtectedRoute role="ROLE_CITIZEN">
+            <GovernmentRecords />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Officer */}
+
+      <Route
+        path="/officer/dashboard"
+        element={
+          <ProtectedRoute role="ROLE_OFFICER">
+            <OfficerDashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/officer/pending"
+        element={
+          <ProtectedRoute role="ROLE_OFFICER">
+            <PendingRequests />
+          </ProtectedRoute>
+        }
+      />
+
+    </Routes>
+  );
 }
 
-export default App
+export default App;
